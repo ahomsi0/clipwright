@@ -1264,16 +1264,18 @@ class Server(ThreadingHTTPServer):
 
 def main():
     url = f"http://{HOST}:{PORT}"
+    open_browser = "--no-browser" not in sys.argv and not os.environ.get("CLIPWRIGHT_NO_BROWSER")
     try:
         srv = Server((HOST, PORT), Handler)
     except OSError:  # port taken: most likely Clipwright is already running
         print(f"{APP} is already running at {url}")
-        webbrowser.open(url)
+        if open_browser:
+            webbrowser.open(url)
         return
     print(f"{APP} {VERSION} is running at {url}")
     print(f"Videos save to {out_dir()}")
     print("Keep this window open while you use it. Press Ctrl+C (or close it) to stop.")
-    if "--no-browser" not in sys.argv and not os.environ.get("CLIPWRIGHT_NO_BROWSER"):
+    if open_browser:
         threading.Timer(0.6, webbrowser.open, args=(url,)).start()
     try:
         srv.serve_forever()
