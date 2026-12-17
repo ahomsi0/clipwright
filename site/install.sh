@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Clipwright installer for macOS and Linux.
 #
-#   curl -fsSL https://clipwright.vercel.app/install.sh | bash
+#   curl -fsSL https://clipwright-ten.vercel.app/install.sh | bash
 #
 # Installs (or updates) Clipwright into ~/Clipwright, sets up what it needs
 # (Python, ffmpeg, Deno, yt-dlp, Whisper), adds a "clipwright" command and an app

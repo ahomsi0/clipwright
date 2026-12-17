@@ -411,7 +411,7 @@
 <script>
   // install commands point at wherever this page is served from
   const base = /^https?:$/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname)
-    ? location.origin : "https://clipwright.vercel.app";
+    ? location.origin : "https://clipwright-ten.vercel.app";
   const CMD = {
     mac:   { prompt: "$", text: `curl -fsSL ${base}/install.sh | bash`, how: "Paste into <b>Terminal</b> and press Return." },
     linux: { prompt: "$", text: `curl -fsSL ${base}/install.sh | bash`, how: "Paste into a <b>terminal</b>. It may ask for your password to install ffmpeg." },

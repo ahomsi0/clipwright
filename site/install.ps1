@@ -1,6 +1,6 @@
 # Clipwright installer for Windows 10/11.
 #
-#   irm https://clipwright.vercel.app/install.ps1 | iex
+#   irm https://clipwright-ten.vercel.app/install.ps1 | iex
 #
 # Installs (or updates) Clipwright into %LOCALAPPDATA%\Clipwright, sets up what it needs
 # (Python, ffmpeg, Deno, yt-dlp, Whisper) with winget, adds Start Menu and Desktop

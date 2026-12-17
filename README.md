@@ -6,20 +6,20 @@ Paste a link, choose how many shorts you want, and Clipwright cuts them out in 1
 with captions burned in, named "Title - Part 1, 2, 3…", ready to post to YouTube Shorts,
 TikTok or Reels. It runs locally: nothing is uploaded, and there's no account, watermark or limit.
 
-**Website:** https://clipwright.vercel.app
+**Website:** https://clipwright-ten.vercel.app
 
 ## Install
 
 **macOS / Linux.** Paste into Terminal:
 
 ```bash
-curl -fsSL https://clipwright.vercel.app/install.sh | bash
+curl -fsSL https://clipwright-ten.vercel.app/install.sh | bash
 ```
 
 **Windows 10/11.** Paste into PowerShell:
 
 ```powershell
-irm https://clipwright.vercel.app/install.ps1 | iex
+irm https://clipwright-ten.vercel.app/install.ps1 | iex
 ```
 
 The installer sets up Python, ffmpeg (with subtitle support), Deno, yt-dlp and Whisper.
