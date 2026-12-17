@@ -1,10 +1,11 @@
 # Clipwright
 
-Turn long videos into vertical shorts with word-by-word captions, on your own computer.
+Download YouTube videos in any quality up to 4K, or just the audio, on your own computer.
+Then, if you want, cut them into vertical shorts with word-by-word captions.
 
-Paste a link, choose how many shorts you want, and Clipwright cuts them out in 1080 × 1920
-with captions burned in, named "Title - Part 1, 2, 3…", ready to post to YouTube Shorts,
-TikTok or Reels. It runs locally: nothing is uploaded, and there's no account, watermark or limit.
+Paste a link, pick a quality, and the video saves to your folder. Or choose how many shorts
+you want, and Clipwright cuts them out in 1080 × 1920 with captions burned in, named
+"Title - Part 1, 2, 3…", ready to post to YouTube Shorts, TikTok or Reels. It runs locally: nothing is uploaded, and there's no account, watermark or limit.
 
 **Website:** https://clipwright-ten.vercel.app
 

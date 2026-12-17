@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clipwright — turn long videos into shorts, on your own computer</title>
-<meta name="description" content="Clipwright cuts long videos into vertical shorts with burned-in captions. Free, open source, and it runs on your own Mac, Windows or Linux computer.">
-<meta property="og:title" content="Clipwright — long videos in, shorts out">
-<meta property="og:description" content="Cut long videos into 1080×1920 shorts with captions. Free, private, runs on your computer.">
+<title>Clipwright — download any video, then cut it into shorts</title>
+<meta name="description" content="Clipwright downloads YouTube videos in any quality up to 4K, or just the audio, and can cut them into vertical shorts with captions. Free, open source, and it runs on your own Mac, Windows or Linux computer.">
+<meta property="og:title" content="Clipwright — any video, downloaded">
+<meta property="og:description" content="Download videos in any quality up to 4K, then cut them into shorts if you want. Free, private, runs on your computer.">
 <meta name="theme-color" content="#f4f1ea">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -88,6 +88,18 @@
   .src .lines i { position: absolute; top: 0; bottom: 0; width: 2px; background: repeating-linear-gradient(180deg, #fff 0 7px, transparent 7px 13px); opacity: .9; animation: blink 1.6s steps(2) infinite; }
   @keyframes blink { 50% { opacity: .35; } }
   .tag { position: absolute; left: 12px; top: 12px; font: 500 11px var(--mono); background: #15140fcc; color: #fff; padding: 4px 8px; border-radius: 6px; }
+  .dl { position: relative; width: 94%; margin-top: 10px; border-radius: 9px; background: var(--card); border: 1px solid var(--line); padding: 9px 12px 13px; font: 500 12px var(--mono); display: flex; justify-content: space-between; gap: 12px; overflow: hidden; }
+  .dl .fn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
+  .dl .pct { color: var(--blue); flex: none; }
+  .dl i { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--blue); animation: dlfill 4.5s cubic-bezier(.4,0,.2,1) infinite; }
+  @keyframes dlfill { 0% { width: 0 } 70%, 100% { width: 100% } }
+  .ui .chips { position: absolute; left: 14px; right: 14px; top: 30px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .ui .chips span { font: 500 11px var(--mono); padding: 5px 8px; border-radius: 6px; background: #fff; border: 1px solid var(--line2); color: var(--muted); }
+  .ui .chips span.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .qdemo { display: grid; gap: 6px; min-width: 230px; font: 500 13px var(--mono); }
+  .qdemo div { display: flex; justify-content: space-between; gap: 18px; padding: 8px 12px; border-radius: 8px; border: 1px solid #ffffff22; color: #cfcabd; }
+  .qdemo div.on { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
+  @media (max-width: 860px) { .qdemo { min-width: 0; } }
   .bar { position: relative; width: 94%; margin-top: 10px; height: 34px; border-radius: 9px; background: var(--card); border: 1px solid var(--line); display: flex; align-items: center; padding: 0 10px; }
   .bar span { position: absolute; top: 7px; bottom: 7px; background: var(--blue); border-radius: 4px; opacity: .9; }
   .shorts { position: relative; align-self: flex-end; margin-top: -70px; display: flex; gap: 12px; align-items: flex-end; }
@@ -223,8 +235,8 @@
   <div class="wrap">
     <div>
       <span class="eyebrow"><i></i>Free · open source · runs on your computer</span>
-      <h1>Long videos <span class="cut">in.</span><br><em>Shorts</em> out.</h1>
-      <p class="lede">Paste a link, pick how many shorts you want, and Clipwright cuts them out in 1080&nbsp;×&nbsp;1920 with word-by-word captions burned in. Everything happens on your own computer.</p>
+      <h1>Any video,<br><em>downloaded.</em></h1>
+      <p class="lede">Paste a YouTube link, pick any quality up to 4K or just the audio, and it saves straight to your computer. Want shorts? Clipwright can also cut it into 1080&nbsp;×&nbsp;1920 clips with captions burned in.</p>
 
       <div class="install" data-install>
         <div class="tabs" role="tablist">
@@ -243,10 +255,11 @@
 
     <div class="bench" aria-hidden="true">
       <div class="src">
-        <span class="tag">source · 1:37:43 · 16:9</span>
+        <span class="tag">youtube.com/watch?v=… · 1:37:43</span>
         <div class="rider"></div><div class="wake"></div>
         <div class="lines"><i style="left:38%"></i><i style="left:62%"></i></div>
       </div>
+      <div class="dl"><span class="fn">Riding 1300 Miles to Alaska on Jet Ski.mp4</span><span class="pct">1080p · 1.2 GB</span><i></i></div>
       <div class="bar"><span style="left:6%;width:9%"></span><span style="left:31%;width:9%"></span><span style="left:56%;width:9%"></span><span style="left:81%;width:9%"></span></div>
       <div class="shorts">
         <div class="short"><span class="n">PART 1</span><div class="cap">I rode a <b>jet</b> ski</div></div>
@@ -258,8 +271,8 @@
 
   <div class="facts">
     <div class="wrap">
-      <div><b>1080×1920</b><span>Full HD vertical exports</span></div>
-      <div><b>30 shorts</b><span>from one video, in one click</span></div>
+      <div><b>Up to 4K</b><span>every quality, or audio only</span></div>
+      <div><b>30 shorts</b><span>cut from one video, if you want them</span></div>
       <div><b>0 uploads</b><span>your videos never leave your computer</span></div>
       <div><b>$0</b><span>no account, no watermark, no limits</span></div>
     </div>
@@ -269,22 +282,22 @@
 <main>
   <section id="how" class="wrap reveal">
     <div class="kicker">How it works</div>
-    <h2>Three steps, <em>no editing timeline</em></h2>
-    <p class="sub">Clipwright is built for one job: turning a long video into a stack of ready-to-post shorts.</p>
+    <h2>Paste, pick, <em>save</em></h2>
+    <p class="sub">Download the whole video, or turn it into a stack of ready-to-post shorts. Same three steps either way.</p>
     <div class="steps">
       <div class="step"><span class="num">1</span>
         <h3>Paste a link</h3>
-        <p>Drop in a video link. Clipwright reads every quality and the captions it has.</p>
+        <p>Drop in a YouTube link. Clipwright lists every quality the video has and how big each file will be.</p>
         <div class="ui"><div class="field">https://youtube.com/watch?v=…</div></div>
       </div>
       <div class="step"><span class="num">2</span>
-        <h3>Choose your shorts</h3>
-        <p>Say “30 shorts, 60 seconds each”, or drag on the timeline. Cuts snap to whole sentences.</p>
-        <div class="ui"><div class="track"><i style="left:4%"></i><i style="left:24%"></i><i style="left:44%"></i><i style="left:64%"></i><i style="left:84%"></i></div></div>
+        <h3>Pick a quality</h3>
+        <p>Anything from 144p to 4K, or audio only. Want shorts instead? Say “30 shorts, 60 seconds each”.</p>
+        <div class="ui"><div class="chips"><span>2160p</span><span>1440p</span><span class="on">1080p</span><span>720p</span><span>480p</span><span>Audio</span></div></div>
       </div>
       <div class="step"><span class="num">3</span>
-        <h3>Export &amp; post</h3>
-        <p>Get 9:16 Full HD files with captions burned in, named “Title – Part 1, 2, 3…”.</p>
+        <h3>Save</h3>
+        <p>The video lands in your folder. Shorts come out 9:16 Full HD with captions, named “Title – Part 1, 2, 3…”.</p>
         <div class="ui"><div class="phone" style="left:16px"></div><div class="phone" style="left:70px"></div><div class="phone" style="left:124px"></div></div>
       </div>
     </div>
@@ -292,9 +305,18 @@
 
   <section id="features" class="wrap reveal">
     <div class="kicker">Features</div>
-    <h2>Everything a shorts channel <em>actually</em> needs</h2>
-    <p class="sub">No subscriptions, no credits, no upload queue.</p>
+    <h2>A downloader first, <em>a shorts studio</em> second</h2>
+    <p class="sub">No subscriptions, no credits, no download limits.</p>
     <div class="grid">
+      <div class="feat big">
+        <div>
+          <h3>Every quality, up to 4K</h3>
+          <p>Clipwright shows every version of the video with its file size, so you pick exactly what you want: 4K for editing, 720p to save space, or just the audio as an .m4a. Downloads that stop halfway pick up where they left off.</p>
+        </div>
+        <div class="qdemo"><div><span>2160p · 4K</span><span>3.1 GB</span></div><div class="on"><span>1080p</span><span>1.2 GB</span></div><div><span>720p</span><span>640 MB</span></div><div><span>Audio only</span><span>92 MB</span></div></div>
+      </div>
+      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></div>
+        <h3>Whole video or just a part</h3><p>Save the full video, or mark the minutes you want and Clipwright fetches only those, not the whole two-hour file.</p></div>
       <div class="feat big">
         <div>
           <h3>Captions that pop, word by word</h3>
@@ -305,9 +327,7 @@
       <div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M3 8v8M21 8v8"/></svg></div>
         <h3>Crop for every platform</h3><p>9:16 for Shorts, TikTok and Reels, plus 1:1, 4:5 and 16:9, with a live preview of the crop and captions before you export.</p></div>
       <div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h7"/><path d="M17 15l4 4-4 4" transform="translate(0 -4)"/></svg></div>
-        <h3>Auto-split into shorts</h3><p>Pick a count and a length; shorts are spread across the video or placed back to back, and snap to sentence ends.</p></div>
-      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></div>
-        <h3>Only download what you cut</h3><p>Clip-only mode fetches just the minutes you need instead of a two-hour file.</p></div>
+        <h3>Auto-split into shorts</h3><p>Pick a count and a length, like 30 shorts of 60 seconds. They’re spread across the video or placed back to back, and end on whole sentences.</p></div>
       <div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg></div>
         <h3>Pause, quit, resume</h3><p>Stop a job or close the app; finished clips are kept and the rest picks up where it left off.</p></div>
       <div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4z"/><path d="M9 7V4h6v3M10 12h4"/></svg></div>
@@ -382,15 +402,15 @@
         <p>Use the app shortcut (Launchpad on a Mac, the Start menu on Windows, your apps menu on Linux) or run <code>clipwright</code>. It opens in your browser at <code>http://127.0.0.1:8765</code>, an address only your own computer can reach. If it's already running, the “Open Clipwright” link at the top of this page takes you there.</p></details>
       <details><summary>Which sites does it work with?</summary>
         <p>Clipwright uses yt-dlp, which supports YouTube and many other sites. Captions come from the video when it has them, otherwise Whisper transcribes the audio on your computer.</p></details>
-      <details><summary>Can I post anything I cut?</summary>
-        <p>Only download and repost videos you own or have permission to use. Reposting other people's videos can get you copyright strikes and demonetised. Clipwright is a tool; how you use it is up to you and the law where you live.</p></details>
+      <details><summary>Can I download any video?</summary>
+        <p>Only download videos you own, that are freely licensed, or that you have permission to use. Downloading may be against a site's terms of service, and reposting other people's videos can get you copyright strikes and demonetised. Clipwright is a tool; how you use it is up to you and the law where you live.</p></details>
       <details><summary>How do I update or uninstall it?</summary>
         <p>To update, run the install command again; your videos and settings are kept. To uninstall, delete the Clipwright folder (<code>~/Clipwright</code>, or <code>%LOCALAPPDATA%\Clipwright</code> on Windows) and its shortcut. Your exported videos are in your Movies / Videos folder and stay put.</p></details>
     </div>
   </section>
 
   <div class="cta wrap reveal">
-    <h2>Make your first <em>30 shorts</em><br>this afternoon.</h2>
+    <h2>Save your first video<br><em>in five minutes.</em></h2>
     <div class="install" data-install>
       <div class="tabs" role="tablist">
         <button role="tab" data-os="mac">macOS</button><button role="tab" data-os="win">Windows</button><button role="tab" data-os="linux">Linux</button>
