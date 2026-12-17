@@ -1,0 +1,13 @@
+# your own videos, settings and local environment
+downloads/
+settings.json
+.venv/
+.cache/
+bin/
+
+# editor / OS / tooling
+.DS_Store
+__pycache__/
+*.pyc
+.claude/
+.vercel/

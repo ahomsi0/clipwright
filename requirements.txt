@@ -1,0 +1,2 @@
+yt-dlp[default,curl-cffi]>=2025.11.12
+faster-whisper>=1.1
